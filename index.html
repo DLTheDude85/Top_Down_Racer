@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Files in this folder: index.html (structure, this file) · style.css (looks) · script.js (behaviour). Keep them together. -->
+<!-- Page layout for Top Down Racer. The track and cars are drawn on a <canvas> by script.js; everything else (buttons, scoreboard) is normal HTML. -->
+<!-- This is a 100% static page: no server, no build step, no external files — it works on GitHub Pages / Cloudflare Pages as-is. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Makes the page fit phone screens (and lets it use the full screen on notched phones). -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<title>Top Down Racer</title>
+<!-- Looks: all colours, sizes and animations are in style.css. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- BACK BUTTON: change href to wherever your games menu / home page lives on your site -->
+<nav class="back-nav"><a class="back-link" href="../index.html">&larr; All games</a></nav>
+
+<div class="app">
+  <header>
+    <h1>Top Down Racer</h1>
+    <p class="sub">3 laps · 3 rivals · first across the line wins!</p>
+  </header>
+
+  <!-- Live race info: your position, the lap you are on, and the race clock (updated by script.js). -->
+  <div class="hud">
+    <div class="stat"><span>Position</span><b id="pos">1/4</b></div>
+    <div class="stat"><span>Lap</span><b id="lap">1/3</b></div>
+    <div class="stat"><span>Time</span><b id="time">0.0</b></div>
+  </div>
+
+  <!-- The play area. #board is the canvas script.js draws on; #overlay = start / paused / results card (hidden until needed). -->
+  <div class="board-wrap" id="boardWrap">
+    <canvas id="board" role="img" aria-label="Top Down Racer track, seen from above. Steer with the left and right arrow keys, or hold the left or right side of the track on a touch screen."></canvas>
+    <div class="overlay" id="overlay" hidden></div>
+  </div>
+
+  <div class="btns">
+    <button class="btn" id="startBtn">Start</button>
+    <button class="btn alt" id="newBtn">New race</button>
+    <button class="btn alt" id="soundBtn" aria-pressed="true" aria-label="Toggle sound">🔊 Sound</button>
+  </div>
+
+  <!-- SETTINGS (below the play area so it is visible without scrolling on phones). Difficulty changes how fast the rival cars drive. The track is chosen on the start card. -->
+  <div class="seg" id="diffSeg" role="group" aria-label="Difficulty">
+    <button data-diff="easy" aria-pressed="false">Easy</button>
+    <button data-diff="normal" aria-pressed="true">Normal</button>
+    <button data-diff="hard" aria-pressed="false">Hard</button>
+  </div>
+
+  <!-- Scoreboard (filled in by script.js). -->
+  <section class="panel">
+    <h2>Scoreboard</h2>
+    <div class="stats" id="stats"></div>
+    <button class="btn alt full" id="resetScores">Reset scoreboard</button>
+  </section>
+
+  <!-- How-to-play hint (filled in by script.js). -->
+  <p class="hint-text" id="hintText"></p>
+</div>
+
+<!-- All the game logic lives in script.js (loaded last so the page elements above already exist). -->
+<script src="script.js"></script>
+</body>
+</html>
